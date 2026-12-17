@@ -1,0 +1,6 @@
+1. Buat akun di github.com, lalu buat repository baru (New repository), misal "mathgo".
+2. Upload SEMUA isi folder ini (termasuk folder .github) ke repository itu.
+3. Buka tab Actions, tunggu "Build APK" selesai (sekitar 5-8 menit, tanda centang hijau).
+4. Klik run yang selesai, di bagian Artifacts unduh "MathGo-APK" (berbentuk zip berisi app-debug.apk).
+5. Upload app-debug.apk ke Google Drive dan bagikan linknya.
+6. Di HP penerima: buka file dari Drive, izinkan "Install dari sumber tak dikenal", lalu pasang.

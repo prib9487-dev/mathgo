@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Go</title>
+<meta name="claude:search" content="Math Go adalah aplikasi latihan matematika berbahasa Indonesia. Pemain login, memilih materi (perkalian, pembagian, penjumlahan, pengurangan, pecahan, aljabar), bermain solo atau duo dengan soal benar/salah, pilihan ganda, dan isian singkat, lalu melihat grafik perkembangan. Tampilan biru tua bergaya game edukasi, mirip Quizizz atau Kahoot.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--navy:#0d2459;--navy2:#173a8f;--blue:#2f6bff;--ice:#eef3ff;--line:#c9d6f5;--gold:#ffc83d;--ok:#1fa971;--bad:#e5484d;--ink:#0d1b3e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font:500 16px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 70% at 50% -10%,#2f5fd0,#0d2459 60%) fixed #0d2459;min-height:100vh}
+h1,h2,h3,.hd{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;line-height:1.1}
+#app{max-width:980px;margin:0 auto;padding:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:14px}
+.top h2{font-size:1.5rem;flex:1}
+.ib{background:#ffffff26;color:#fff;border:0;border-radius:12px;padding:8px 14px;font:800 1rem Nunito;cursor:pointer}
+.card{background:var(--ice);border-radius:20px;padding:16px;border:1px solid #ffffff55}
+.dark{background:#ffffff14;color:#fff}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 8px;font:800 1rem Nunito;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .1s}
+.tile:active{transform:scale(.97)}
+.tile i{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 1.5rem 'Baloo 2';font-style:normal}
+.tile:hover,.opt:hover{border-color:var(--blue)}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:800 1rem Nunito;cursor:pointer;width:100%}
+.pri{background:var(--navy2);color:#fff}.out{background:#fff;color:var(--ink);border:2px solid var(--line)}.acc{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.5}
+input{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font:600 1rem Nunito;background:#fff;color:var(--ink)}
+.hero h1{font-size:2rem;margin:8px 0}.hero p{opacity:.9;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px}.logo b{font:800 1.8rem 'Baloo 2';font-style:italic}
+.split{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;min-height:430px}
+.brand{color:#fff;display:grid;place-content:center;text-align:center;gap:8px;padding:24px;background:linear-gradient(160deg,#1b44a8,#0d2459)}
+.brand h1{font-size:2.6rem;font-style:italic}
+.login{background:#fff;padding:28px;display:grid;gap:12px;align-content:center;border-radius:0}
+.login h2{font-size:2rem;text-align:center}
+.err{color:var(--bad);font-weight:700;min-height:1.2em;font-size:.9rem}
+.or{text-align:center;color:#6b7aa3;font-size:.9rem}
+a{color:var(--blue);cursor:pointer;font-weight:800}
+.q{font:800 clamp(2rem,7vw,3.2rem) 'Baloo 2';text-align:center;margin:8px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;font:800 1.5rem 'Baloo 2';color:var(--ink);cursor:pointer}
+.opt.sel{border-color:var(--blue);background:#dfe9ff}.opt.ok{border-color:var(--ok);background:#dcf7ea}.opt.no{border-color:var(--bad);background:#ffe3e4}
+.game{display:grid;grid-template-columns:1fr 200px;gap:14px}
+.bar{height:10px;background:#ffffff33;border-radius:9px;overflow:hidden;flex:1;max-width:260px}.bar i{display:block;height:100%;background:var(--blue)}
+.side{display:grid;gap:10px;align-content:start;text-align:center}
+.fb{text-align:center;font-weight:800;margin-top:12px;min-height:1.4em}
+.big{text-align:center;color:#fff;padding:24px 12px}
+.big h1{font-size:3rem}
+.sts{display:flex;justify-content:space-around;gap:8px;background:#fff;border-radius:16px;padding:12px;margin:16px 0;font-weight:800;text-align:center}
+.sts b{display:block;font:800 1.8rem 'Baloo 2'}
+.rv{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;border-left:6px solid var(--ok)}.rv.x{border-color:var(--bad)}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700}
+.tb{height:8px;background:var(--line);border-radius:6px;margin-top:4px}.tb i{display:block;height:100%;background:var(--blue);border-radius:6px}
+select{padding:8px;border-radius:10px;border:0;font:800 .9rem Nunito}
+.ex{background:#fff;border-left:5px solid var(--blue);border-radius:10px;padding:10px;text-align:left;margin-top:10px;font-weight:600;font-size:.95rem}
+@media(max-width:700px){.split,.two,.game{grid-template-columns:1fr}.brand{padding:20px}.g3{grid-template-columns:1fr 1fr}.big h1{font-size:2.4rem}}
+#app{position:relative;z-index:1}#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}#bg span{position:absolute;top:0;color:#ffffff1c;font:800 2rem 'Baloo 2',sans-serif;animation:fl linear infinite}@keyframes fl{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}#mt{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10;font-size:1.2rem;background:#173a8fcc}@keyframes spin{to{transform:rotate(360deg)}}.atom{animation:spin 14s linear infinite;display:block;margin-bottom:6px}.brand .atom{margin:0 auto}@keyframes pop{50%{transform:scale(1.03)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.pop{animation:pop .3s}.shake{animation:shake .35s}.cf{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.cf i{position:absolute;top:-20px;width:9px;height:14px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}.tw{position:relative;display:inline-block;padding:20px}.tw::before{content:'';position:absolute;inset:-30px;background:repeating-conic-gradient(#ffc83d55 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 8s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}.tw svg{position:relative;width:130px;filter:drop-shadow(0 0 14px #ffc83d);animation:tro 1s cubic-bezier(.2,1.6,.4,1)}@keyframes tro{from{transform:scale(0) rotate(-30deg)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><div id="bg" aria-hidden="true"></div><button id="mt" class="ib" onclick="tglSnd()" aria-label="Suara">🔊</button><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[R(0,a.length-1)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const mem={};
+function ld(k,d){if(k in mem)return mem[k];try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const T={mul:['Perkalian','×'],add:['Penjumlahan','+'],sub:['Pengurangan','−'],div:['Pembagian','÷'],frac:['Pecahan','½'],alg:['Aljabar','x']};
+const label=t=>t=='mix'?'Campuran':T[t][0];
+const gcd=(a,b)=>b?gcd(b,a%b):a,fr=(n,d)=>{const k=gcd(n,d);return n/k+(d/k>1?'/'+d/k:'')};
+function gen(t,L=1){
+ if(t=='mix')t=pick(Object.keys(T));
+ let q,a,w;
+ if(t=='mul'){const x=[R(2,5),R(2,9),R(12,19)][L-1],y=[R(2,5),R(2,9),R(6,12)][L-1];q=`${x} × ${y} = ?`;a=x*y;w=()=>a+pick([-1,1,-2,2,x,-y,10,-10])}
+ if(t=='add'){const x=[R(1,20),R(10,99),R(100,999)][L-1],y=[R(1,20),R(10,99),R(100,999)][L-1];q=`${x} + ${y} = ?`;a=x+y;w=()=>a+pick([-10,10,-1,1,2,-2,20])}
+ if(t=='sub'){const y=[R(1,9),R(10,60),R(100,400)][L-1],x=y+[R(1,10),R(5,40),R(50,500)][L-1];q=`${x} − ${y} = ?`;a=x-y;w=()=>a+pick([-10,10,-1,1,2,-2,y>x-y?-5:5])}
+ if(t=='div'){const y=[R(2,5),R(2,12),R(3,12)][L-1],z=[R(2,5),R(2,12),R(12,30)][L-1];q=`${y*z} ÷ ${y} = ?`;a=z;w=()=>a+pick([-1,1,-2,2,3,y])}
+ if(t=='frac'){const D=L<3?[2,3,4,6]:[3,4,5,6,8,9],d1=L==1?R(3,10):pick(D),d2=L==1?d1:pick(D),n1=R(1,d1-1),n2=R(1,d2-1),mu=L==3&&Math.random()<.5,nu=mu?n1*n2:n1*d2+n2*d1,de=d1*d2;
+  q=`${n1}/${d1} ${mu?'×':'+'} ${n2}/${d2} = ?`;a=fr(nu,de);w=()=>pick([fr(n1+n2,d1+d2),fr(nu+pick([-1,1,2]),de),fr(R(1,9),R(2,8))])}
+ if(t=='alg'){const x=[R(1,15),R(2,12),R(5,20)][L-1],m=[1,R(2,9),R(3,12)][L-1],b=[R(1,15),R(1,20),R(5,30)][L-1],s=L==3?-1:1;q=m==1?`x + ${b} = ${x+b}, x = ?`:`${m}x ${s>0?'+':'−'} ${b} = ${m*x+s*b}, x = ?`;a=x;w=()=>x+pick([-2,-1,1,2,3,b>x?-b:b])}
+ return {t,q,a:String(a),w:()=>String(w())}
+}
+function mk(t,type,L){const x=gen(t,L),it={...x,type};
+ if(type=='mc'){const o=new Set([x.a]);let n=0;while(o.size<4&&n++<60){const v=x.w();if(!/^-|^0$/.test(v))o.add(v)}while(o.size<4)o.add(String(R(1,99)+o.size));it.opts=shuf([...o])}
+ if(type=='tf'){it.shown=Math.random()<.5?x.a:x.w();it.truth=it.shown===x.a}
+ return it}
+const val=s=>s.includes('/')?(+s.split('/')[0])/(+s.split('/')[1]):+s;
+const eq=(u,a)=>{u=u.replace(/\s/g,'').replace(',','.');const x=val(u);return !isNaN(x)&&Math.abs(x-val(a))<1e-9};
+const qt=it=>it.type=='tf'?it.q.replace('?',it.shown):it.q;
+const cor=it=>it.type=='tf'?(it.truth?'Benar':'Salah'):it.a;
+function why(it){const q=it.q,a=it.a;let m;
+ if(m=q.match(/^(\d+) × (\d+) = \?/))return `${m[1]} × ${m[2]} berarti ${m[1]} dijumlahkan ${m[2]} kali, hasilnya ${a}.`;
+ if(m=q.match(/^(\d+) \+ (\d+) = \?/))return `Jumlahkan dari satuan, puluhan, lalu seterusnya: ${m[1]} + ${m[2]} = ${a}.`;
+ if(m=q.match(/^(\d+) − (\d+) = \?/))return `${m[1]} − ${m[2]} = ${a}. Cek dengan penjumlahan: ${a} + ${m[2]} = ${m[1]}.`;
+ if(m=q.match(/^(\d+) ÷ (\d+) = \?/))return `${m[1]} ÷ ${m[2]} = ${a}, karena ${m[2]} × ${a} = ${m[1]}. Pembagian adalah kebalikan perkalian.`;
+ if(m=q.match(/^(\d+)\/(\d+) ([+×]) (\d+)\/(\d+)/)){const[,n1,d1,o,n2,d2]=m;return o=='×'?`Kalikan pembilang dengan pembilang (${n1}×${n2}) dan penyebut dengan penyebut (${d1}×${d2}), lalu sederhanakan menjadi ${a}.`:d1==d2?`Penyebut sama, jadi jumlahkan pembilang saja: ${n1} + ${n2} = ${+n1 + +n2}. Penyebut tidak ikut dijumlahkan. Hasil ${a}.`:`Samakan penyebut dulu: (${n1}×${d2}) + (${n2}×${d1}) per ${d1*d2}, lalu sederhanakan menjadi ${a}. Penyebut tidak boleh langsung dijumlahkan.`}
+ if(m=q.match(/^(?:(\d+)x|x) ([+−]) (\d+) = (-?\d+)/)){const k=+m[1]||1,b=+m[3],c=+m[4],pl=m[2]=='+';return `${pl?'Kurangi':'Tambahkan'} ${b} di kedua ruas: ${k>1?k+'x = '+(pl?c-b:c+b)+'. Lalu bagi '+k+': ':''}x = ${a}.`}
+ return ''}
+const ex=it=>it.type=='tf'?(it.truth?`Pernyataan ini benar. ${why(it)}`:`Pernyataan ini salah: ${qt(it)} keliru. Yang benar ${it.q.replace('?',it.a)}. ${why(it)}`):why(it);
+
+const LOGO=`<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="6" fill="#dbe6ff" stroke="#fff" stroke-width="2"/><rect x="13" y="10" width="22" height="9" rx="2" fill="#2f6bff"/><g fill="#173a8f">${[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${17+c*7}" cy="${26+r*6}" r="2"/>`).join('')).join('')}</g></svg>`;
+const CUP=`<svg viewBox="0 0 64 64" width="96" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#ffc83d"/><path d="M18 12H8c0 10 4 15 11 16M46 12h10c0 10-4 15-11 16" fill="none" stroke="#ffc83d" stroke-width="4"/><rect x="28" y="34" width="8" height="12" fill="#e0a800"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#ffc83d"/></svg>`;
+
+const ATOM=`<svg viewBox="0 0 100 100" width="84" class="atom" aria-hidden="true"><g fill="none" stroke="#8fb2ff" stroke-width="2">${[0,60,120].map(r=>`<ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(${r} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="7" fill="#ffc83d"/>${[0,60,120].map(r=>`<circle cx="94" cy="50" r="4" fill="#fff" transform="rotate(${r} 50 50)"/>`).join('')}</svg>`;
+const MS=m=>{const h=m=='ok'||m=='win',e=h?'<path d="M36 47q4-6 9 0M55 47q4-6 9 0" fill="none" stroke="#1b1b2f" stroke-width="2.5" stroke-linecap="round"/>':'<circle cx="41" cy="46" r="3.2" fill="#1b1b2f"/><circle cx="59" cy="46" r="3.2" fill="#1b1b2f"/>',o=h?'<path d="M41 54q9 11 18 0z" fill="#c0392b"/>':m=='no'?'<path d="M43 59q7-6 14 0" fill="none" stroke="#1b1b2f" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M43 54q7 6 14 0" fill="none" stroke="#1b1b2f" stroke-width="2.5" stroke-linecap="round"/>';return `<svg viewBox="0 0 100 100" width="96" aria-hidden="true" style="display:block;margin:0 auto" class="${h?'pop':''}">${m=='win'?'<path d="M20 80L10 52M80 80l10-28" stroke="#ffd9b8" stroke-width="9" stroke-linecap="round"/>':''}<path d="M16 100c0-22 14-32 34-32s34 10 34 32z" fill="#173a8f"/><path d="M42 70l-2 12M58 70l2 12" stroke="#fff" stroke-width="2"/><circle cx="50" cy="44" r="24" fill="#ffd9b8"/><path d="M26 44c-2-20 12-28 26-26 14 2 22 12 22 26-8-9-16-13-25-13s-16 4-23 13z" fill="#1b1b2f"/>${e}<circle cx="35" cy="54" r="4" fill="#ff9aa2" opacity=".5"/><circle cx="65" cy="54" r="4" fill="#ff9aa2" opacity=".5"/>${o}</svg>`};
+let AC,mute=ld('mg_mute',false);
+function snd(k){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const q={click:[[700,.05,'square']],start:[[440,.1],[660,.16]],ok:[[523,.09],[659,.09],[784,.18]],no:[[200,.16,'sawtooth'],[150,.26,'sawtooth']],win:[[523,.12],[659,.12],[784,.12],[1047,.3],[784,.1],[1047,.6]],lose:[[392,.18],[330,.18],[262,.4]]}[k];let t=AC.currentTime;q.forEach(([f,d,w])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=w||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.9})}catch(e){}}
+function conf(n){const c=document.createElement('div');c.className='cf';for(let i=0;i<n;i++){const p=document.createElement('i');p.style.cssText=`left:${R(0,100)}%;background:${pick(['#ffc83d','#2f6bff','#1fa971','#e5484d','#fff'])};animation-duration:${R(20,45)/10}s;animation-delay:${R(0,8)/10}s`;c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}
+function tglSnd(){mute=!mute;sv('mg_mute',mute);$('#mt').textContent=mute?'🔇':'🔊'}
+const S={s:'login',user:ld('mg_session',null),reg:false,p2:''},V={};
+const tiles=(fn,mix)=>Object.keys(T).concat(mix?['mix']:[]).map(k=>`<button class="tile" onclick="${fn}('${k}')"><i>${k=='mix'?'★':T[k][1]}</i>${label(k)}</button>`).join('');
+function go(s){S.s=s;render()}
+function render(){clearInterval(S.iv);$('#app').innerHTML=V[S.s]();if(S.s=='game')tick();window.scrollTo(0,0)}
+function tick(){const f=()=>{const e=$('#tm'),G=S.G;if(!e)return;if(G.tm&&!G.done){const r=Math.max(0,20-Math.floor((Date.now()-G.qs)/1000));e.textContent='00:'+String(r).padStart(2,'0');e.style.color=r<=5?'var(--bad)':'';if(!r)timeUp();return}e.style.color='';const s=Math.floor((Date.now()-G.start)/1000);e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};f();S.iv=setInterval(f,1000)}
+function timeUp(){const G=S.G,it=G.items[G.i];it.ua='(waktu habis)';it.ok=false;G.stk=0;G.done=true;snd('no');render()}
+
+V.login=()=>`<div class="split"><div class="brand">${ATOM}<h1>Math Go</h1><p>Belajar Matematika Lebih Seru!</p></div>
+<div class="login"><h2>${S.reg?'Daftar':'Login'}</h2><p style="text-align:center">${S.reg?'Buat akun untuk menyimpan perkembanganmu':'Masuk untuk melanjutkan'}</p>
+<input id="u" placeholder="Username" autocomplete="username" aria-label="Username"><input id="p" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" onkeydown="if(event.key=='Enter')auth()">
+<div id="err" class="err" role="alert"></div>
+<button class="btn pri" onclick="auth()">${S.reg?'Daftar':'Masuk'}</button><div class="or">atau</div>
+<button class="btn out" onclick="login('Tamu')">Lanjut sebagai tamu</button>
+<p style="text-align:center;font-size:.9rem">${S.reg?'Sudah punya akun? <a onclick="S.reg=false;render()">Masuk di sini</a>':'Belum punya akun? <a onclick="S.reg=true;render()">Daftar di sini</a>'}</p></div></div>`;
+function auth(){const u=$('#u').value.trim(),p=$('#p').value,us=ld('mg_users',{}),e=m=>{$('#err').textContent=m};
+ if(u.length<3||p.length<3)return e('Username dan password minimal 3 karakter.');
+ if(S.reg){if(us[u])return e('Username sudah dipakai. Pilih yang lain.');us[u]=p;sv('mg_users',us)}
+ else if(us[u]!==p)return e('Username atau password salah. Belum punya akun? Daftar dulu.');
+ login(u)}
+function login(u){S.user=u;sv('mg_session',u);go('menu')}
+function logout(){S.user=null;sv('mg_session',null);go('login')}
+
+V.menu=()=>`<div class="top"><div class="logo">${LOGO}<div><b>Math Go</b><div style="font-size:.85rem">Belajar · Latihan · Bermain</div></div></div><span style="flex:1"></span><span>Hai, ${S.user}</span><button class="ib" onclick="logout()">Keluar</button></div>
+<div class="two"><div class="card dark hero"><div style="display:flex;align-items:center;gap:10px">${MS('hi')}<div style="background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;font-weight:800">Halo, ${S.user}! Ayo berhitung! 🔢</div></div><h1>Selamat Datang di Math Go!</h1><p>Tingkatkan kemampuan matematika kamu dengan cara yang seru dan interaktif!</p>
+<button class="btn out" onclick="go('prog')">📈 Lihat Peningkatan</button></div>
+<div class="grid"><div class="card"><h3 style="margin-bottom:10px">Pilih Materi:</h3><div class="grid g3">${tiles('selT')}</div></div>
+<div class="card"><h3 style="margin-bottom:10px">Game Hitung:</h3><div class="grid g2"><button class="btn out" onclick="pickM('solo')">🎮 Solo</button><button class="btn out" onclick="pickM('duo')">👥 Duo</button></div></div></div></div>`;
+function pickM(m){S.m=m;go('pick')}
+V.pick=()=>`<div class="top"><button class="ib" onclick="go('menu')" aria-label="Kembali">←</button><h2>Game Hitung · ${S.m=='solo'?'Solo':'Duo'}</h2></div>
+<div class="card"><p style="margin-bottom:10px;font-weight:700">${S.m=='solo'?'Main sendiri dan raih skor tertinggi!':'Dua pemain bergantian menjawab di perangkat yang sama.'}</p>
+${S.m=='duo'?`<label style="font-weight:800">Nama pemain 2</label><input id="p2" value="${S.p2}" placeholder="Teman" style="margin:6px 0 14px" oninput="S.p2=this.value">`:''}
+<h3 style="margin-bottom:10px">Pilih materi:</h3><div class="grid g3">${tiles('selT',1)}</div></div>`;
+
+const LV=[['Level 1','Mudah','Angka kecil, pemanasan otak'],['Level 2','Sedang','Angka lebih besar, mulai menantang'],['Level 3','Sulit','Soal tingkat lanjut untuk jagoan']];
+V.lvl=()=>`<div class="top"><button class="ib" onclick="go(S.back)" aria-label="Kembali">←</button><h2>${label(S.t)}</h2></div><div class="card"><h3 style="margin-bottom:10px">Pilih tingkat kesulitan:</h3><label style="display:flex;gap:8px;align-items:center;font-weight:800;margin-bottom:12px"><input type="checkbox" style="width:auto" ${S.tm?'checked':''} onchange="S.tm=this.checked"> ⏱ Mode waktu: 20 detik per soal</label><div class="grid g3">${LV.map((l,i)=>`<button class="tile" onclick="startG(${i+1})"><i>${i+1}</i>${l[0]}<span>${'⭐'.repeat(i+1)}</span><span style="font-weight:700">${l[1]}</span><span style="font-weight:500;font-size:.8rem;text-align:center">${l[2]}</span></button>`).join('')}</div></div>`;
+function selT(k){S.back=S.s;S.t=k;S.mm=S.s=='pick'?S.m:'solo';go('lvl')}
+function startG(L){const t=S.t,m=S.mm,seen=S.used=S.used||new Set(),ty=shuf(['mc','mc','mc','mc','tf','tf','tf','es','es','es']);
+ S.G={t,mode:m,pl:m=='duo'?[S.user,S.p2.trim()||'Teman']:[S.user],L,items:ty.map(x=>{let it,n=0;do{it=mk(t,x,L)}while(seen.has(it.q)&&++n<80);if(n>=80)seen.clear();seen.add(it.q);return it}),i:0,sel:null,done:false,start:Date.now(),qs:Date.now(),tm:S.tm};snd('start');go('game')}
+V.game=()=>{const G=S.G,it=G.items[G.i],np=G.pl.length,cur=G.i%np;
+ const st=G.pl.map((n,p)=>{const d=G.items.filter((x,j)=>j%np==p&&x.ok!==undefined);return{n,b:d.filter(x=>x.ok).length,s:d.filter(x=>!x.ok).length}});
+ let body='';
+ if(it.type=='mc')body=`<div class="opts">${it.opts.map(o=>`<button class="opt ${G.done?(o==it.a?'ok':(o==it.ua?'no':'')):(G.sel==o?'sel':'')}" onclick="sel(this.dataset.v)" data-v="${o}">${o}</button>`).join('')}</div>`;
+ if(it.type=='tf')body=`<p style="text-align:center;font-weight:800;margin-bottom:10px">Apakah pernyataan ini benar atau salah?</p><div class="opts">${['Benar','Salah'].map(o=>`<button class="opt ${G.done?(o==cor(it)?'ok':(o==it.ua?'no':'')):(G.sel==o?'sel':'')}" onclick="sel('${o}')">${o}</button>`).join('')}</div>`;
+ if(it.type=='es')body=`<p style="text-align:center;font-weight:800;margin-bottom:10px">Isi jawabanmu (pecahan ditulis a/b)</p><input id="es" aria-label="Jawaban" inputmode="text" value="${G.done?it.ua:''}" ${G.done?'disabled':''} style="font:800 1.6rem 'Baloo 2';text-align:center" onkeydown="if(event.key=='Enter')chk()">`;
+ const fb=G.done?(it.ok?`<span style="color:var(--ok)">Benar! Kerja bagus 🎉${G.stk>1?' 🔥 Beruntun x'+G.stk:''}</span>`:`<span style="color:var(--bad)">Belum tepat. Jawaban yang benar: ${cor(it)}</span>`)+`<div class="ex">💡 ${ex(it)}</div>`:'';
+ return `<div class="top"><button class="ib" onclick="if(confirm('Keluar dari latihan?'))go('menu')" aria-label="Kembali">←</button><h2>${G.mode=='duo'?'Duo':'Latihan'} ${label(G.t)} · Lv ${G.L}</h2><span>Soal ${G.i+1} / 10</span><div class="bar"><i style="width:${(G.i+(G.done?1:0))*10}%"></i></div></div>
+<div class="game"><div class="card ${G.done?(it.ok?'pop':'shake'):''}">${np>1?`<p style="text-align:center;font-weight:800;color:var(--blue)">Giliran: ${G.pl[cur]}</p>`:''}<div class="q">${qt(it)}</div>${body}<div class="fb" aria-live="polite">${fb}</div></div>
+<div class="card side">${MS(G.done?(it.ok?'ok':'no'):'hi')}<div>⏱ Waktu<div class="hd" style="font-size:1.8rem" id="tm">00:00</div></div>
+${st.map(x=>`<div style="background:#fff;border-radius:12px;padding:8px">${np>1?`<b>${x.n}</b><br>`:''}<span style="color:var(--ok)">✔ Benar: ${x.b}</span><br><span style="color:var(--bad)">✘ Salah: ${x.s}</span></div>`).join('')}
+<button class="btn pri chkb" onclick="chk()" ${!G.done&&it.type!='es'&&!G.sel?'disabled':''}>${G.done?(G.i==9?'Lihat Hasil':'Lanjut'):'Cek Jawaban'}</button></div></div>`};
+function sel(v){if(S.G.done)return;S.G.sel=v;render()}
+function chk(){const G=S.G,it=G.items[G.i];if(G.done){G.i++;G.sel=null;G.done=false;G.qs=Date.now();return G.i>=10?fin():render()}
+ const u=it.type=='es'?($('#es').value||'').trim():G.sel;if(!u)return;
+ it.ua=u;it.ok=it.type=='tf'?((u=='Benar')==it.truth):eq(u,it.a);G.stk=it.ok?(G.stk||0)+1:0;snd(it.ok?'ok':'no');if(it.ok&&(G.stk==3||G.stk==6))conf(45);G.done=true;render()}
+function fin(){const G=S.G,np=G.pl.length;G.sc=G.pl.map((n,p)=>G.items.filter((x,j)=>j%np==p&&x.ok).length);G.cnt=G.pl.map((n,p)=>G.items.filter((x,j)=>j%np==p).length);
+ const k='mg_h_'+S.user,H=ld(k,[]);H.push({ts:Date.now(),t:G.t,c:G.sc[0],n:G.cnt[0]});sv(k,H);G.win=np==1?G.sc[0]>=7:G.sc[0]!=G.sc[1];go('result');snd(G.win?'win':'lose');if(G.win)conf(110)}
+V.result=()=>{const G=S.G,np=G.pl.length;let box;
+ if(np==1)box=`<div class="sts"><div>✅ Benar<b>${G.sc[0]}</b></div><div>❌ Salah<b>${G.cnt[0]-G.sc[0]}</b></div><div>⭐ Skor<b>${G.sc[0]*10}</b></div></div>`;
+ else box=`<div class="sts">${G.pl.map((n,p)=>`<div>${n}<b>${G.sc[p]*10}</b>${G.sc[p]} benar</div>`).join('')}</div>`;
+ const w=np>1?(G.sc[0]==G.sc[1]?'Seri! Kalian sama kuat.':`${G.pl[G.sc[0]>G.sc[1]?0:1]} menang!`):'Kamu telah menyelesaikan latihan ini!';
+ return `<div class="big">${G.win?`<div class="tw">${CUP}</div>${MS('win')}`:`${MS('hi')}<div style="font-size:2rem">💪</div>`}<h1>${G.win?'Hebat!':'Ayo Coba Lagi!'}</h1><p style="font-weight:800">${w}</p>${box}<div class="grid g3"><button class="btn out" onclick="startG(S.G.L)">🔁 Main Lagi</button><button class="btn pri" onclick="go('rev')">🔍 Lihat Pembahasan</button><button class="btn acc" onclick="go('menu')">🏠 Selesai</button></div></div>`};
+V.rev=()=>`<div class="top"><button class="ib" onclick="go('result')" aria-label="Kembali">←</button><h2>Pembahasan</h2></div>${S.G.items.map((it,i)=>`<div class="rv ${it.ok?'':'x'}"><b>${i+1}. ${qt(it)}</b>${it.type=='tf'?' <i>(benar/salah)</i>':''}<br>Jawabanmu: ${it.ua} ${it.ok?'✔':'✘'}${it.ok?'':` · Seharusnya: <b>${cor(it)}</b>`}<div class="ex">💡 ${ex(it)}</div></div>`).join('')}`;
+
+V.prog=()=>{const r=S.r||7,H=ld('mg_h_'+S.user,[]),now=Date.now(),D=864e5,day=t=>new Date(t).toDateString();
+ const inR=H.filter(h=>now-h.ts<r*D),C=inR.reduce((a,h)=>a+h.c,0),N=inR.reduce((a,h)=>a+h.n,0),pc=N?Math.round(C/N*100):0;
+ const wk=(a,b)=>{const x=H.filter(h=>now-h.ts>=a*D&&now-h.ts<b*D),n=x.reduce((s,h)=>s+h.n,0);return n?x.reduce((s,h)=>s+h.c,0)/n*100:null},w1=wk(0,7),w0=wk(7,14);
+ const dl=w1!=null&&w0!=null?`${w1>=w0?'+':''}${Math.round(w1-w0)}% dari minggu lalu`:'Belum ada pembanding minggu lalu';
+ const pts=[];for(let i=r-1;i>=0;i--){const d=new Date(now-i*D),x=H.filter(h=>day(h.ts)==d.toDateString()),n=x.reduce((s,h)=>s+h.n,0);pts.push({d,v:n?x.reduce((s,h)=>s+h.c,0)/n*100:null})}
+ const X=i=>40+i*(340/Math.max(1,pts.length-1)),Y=v=>170-v*1.5,dn=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],pv=pts.map((p,i)=>p.v==null?null:[X(i),Y(p.v)]).filter(Boolean);
+ const ch=`<svg viewBox="0 0 400 200" style="width:100%" role="img" aria-label="Grafik akurasi harian">${[0,25,50,75,100].map(v=>`<line x1="40" x2="380" y1="${Y(v)}" y2="${Y(v)}" stroke="#d5def5"/><text x="34" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#51608a">${v}%</text>`).join('')}
+ ${pts.map((p,i)=>r==7||i%5==0?`<text x="${X(i)}" y="190" font-size="10" text-anchor="middle" fill="#51608a">${r==7?dn[p.d.getDay()]:p.d.getDate()+'/'+(p.d.getMonth()+1)}</text>`:'').join('')}
+ <polyline points="${pv.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#2f6bff" stroke-width="3"/>${pv.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#2f6bff"/>`).join('')}</svg>`;
+ const per=Object.keys(T).map(k=>{const x=inR.filter(h=>h.t==k),n=x.reduce((s,h)=>s+h.n,0),c=x.reduce((s,h)=>s+h.c,0);return `<div style="margin-top:8px"><div class="row" style="border:0;padding:0"><span>${T[k][0]}</span><span>${n?Math.round(c/n*100)+'%':'—'}</span></div><div class="tb"><i style="width:${n?c/n*100:0}%"></i></div></div>`}).join('');
+ return `<div class="top"><button class="ib" onclick="go('menu')" aria-label="Kembali">←</button><h2>Peningkatan Belajar</h2><select id="rg" onchange="S.r=+this.value;render()" aria-label="Rentang waktu"><option value="7" ${r==7?'selected':''}>7 Hari Terakhir</option><option value="30" ${r==30?'selected':''}>30 Hari Terakhir</option></select></div>
+${N?'':'<div class="card" style="margin-bottom:12px;font-weight:700">Belum ada data. Selesaikan satu latihan dan perkembanganmu akan muncul di sini.</div>'}
+<div class="two"><div class="grid"><div class="card" style="text-align:center"><svg viewBox="0 0 120 120" width="150" role="img" aria-label="Akurasi ${pc} persen"><circle cx="60" cy="60" r="52" fill="none" stroke="#d5def5" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#1fa971" stroke-width="10" stroke-linecap="round" stroke-dasharray="${pc*3.267} 327" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#0d1b3e">${pc}%</text></svg><div class="hd" style="color:var(--blue)">Tingkat Akurasi</div><div style="font-size:.9rem">${dl}</div></div>
+<div class="card"><h3>Statistik</h3><div class="row"><span>✅ Benar</span><span>${C}</span></div><div class="row"><span>❌ Salah</span><span>${N-C}</span></div><div class="row"><span>⭐ Total Soal</span><span>${N}</span></div></div></div>
+<div class="grid"><div class="card"><h3>Grafik Perkembangan</h3>${ch}</div><div class="card"><h3>Per Materi</h3>${per}</div></div></div>`};
+
+const SYM=['π','∑','√','∞','÷','×','⚛','Δ','∫','x²','%','θ','🧪','🔭'];
+$('#bg').innerHTML=Array.from({length:18},()=>`<span style="left:${R(0,96)}%;font-size:${R(14,38)}px;animation-duration:${R(14,34)}s;animation-delay:-${R(0,30)}s">${pick(SYM)}</span>`).join('');
+$('#mt').textContent=mute?'🔇':'🔊';
+document.addEventListener('click',e=>{if(e.target.closest('button:not(#mt):not(.chkb)'))snd('click')});
+render();
+</script></body></html>
